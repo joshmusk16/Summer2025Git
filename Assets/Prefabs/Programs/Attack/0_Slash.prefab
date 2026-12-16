@@ -47,6 +47,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   programType: 0
   uiSprite: {fileID: 21300000, guid: f74f95e1922531e4c97d0288f51ad3f7, type: 3}
+  queueUISprite: {fileID: 21300000, guid: d77d00017833b164aa2f13395264d5ed, type: 3}
   isMovementProgram: 0
   targetingRange: 0
   animSprites:
@@ -83,6 +84,7 @@ MonoBehaviour:
   playerTargeting: {fileID: 0}
   programUI: {fileID: 0}
   inputManager: {fileID: 0}
+  conditionLogic: {fileID: 0}
 --- !u!114 &2564874997129578755
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -1,6 +1,5 @@
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.UIElements;
 
 public class RoundCountUI : MonoBehaviour
 {
@@ -15,7 +14,8 @@ private List<SpriteRenderer> roundUISpriteRenderers = new();
 public Sprite activeSprite;
 public Sprite inactiveSprite;
 
-private const float Y_OFFSET = 2.05f;
+private const float Y_OFFSET = -1.75f;
+private const float X_OFFSET = -0.2f;
 private const float SPACING = 12f;
 private const float UI_SCALE = 1.25f;
 private const float UI_PPU = 16f;
@@ -30,11 +30,11 @@ void Update()
 
     if(Input.GetKeyDown(KeyCode.R))
     {
-        IncrementRoundUI();
+        IncrementRoundUI(3);
     }                
 }
 
-    private void GenerateRoundUI(int amountOfUI)
+private void GenerateRoundUI(int amountOfUI)
 {
     DestroyUIObjects();
 
@@ -67,15 +67,15 @@ void Update()
         roundUI.transform.SetParent(roundUIParent.transform);
     }
 
-    roundUIParent.transform.position = gameObject.transform.position + new Vector3(0, Y_OFFSET);
+    roundUIParent.transform.position = gameObject.transform.position + new Vector3(X_OFFSET, Y_OFFSET);
 }
 
-public void IncrementRoundUI()
+public void IncrementRoundUI(int amountOfRounds)
 {
     if(roundUISpriteRenderers.Count == 0 ||
     roundUISpriteRenderers[^1].sprite == activeSprite)
     {
-        GenerateRoundUI(3);
+        GenerateRoundUI(amountOfRounds);
         return;       
     }
 

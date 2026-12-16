@@ -46,6 +46,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   programType: 1
   uiSprite: {fileID: 21300000, guid: 2898974b8fd93dc42a2479d7f7b8af71, type: 3}
+  queueUISprite: {fileID: 21300000, guid: b3b4baa598afe624d9c641fde4419859, type: 3}
   isMovementProgram: 0
   targetingRange: 0
   animSprites:
@@ -80,8 +81,12 @@ MonoBehaviour:
   - 0.15
   hitboxTimings: []
   rewardRequirementType: 0
-  rewardType: 0
+  comboRewardType: 0
   amountToChangeComboBar: 0
+  timerRewardType: 0
+  amountToChangeTimerBar: 0
+  gameSpeedRewardType: 0
+  amountToChangeGameSpeed: 0
   programName: LOCK
   programDescription: PROVIDES TEMPORARY/NINVULNERABILITY
   player: {fileID: 0}
@@ -90,4 +95,4 @@ MonoBehaviour:
   playerTargeting: {fileID: 0}
   programUI: {fileID: 0}
   inputManager: {fileID: 0}
-  comboBar: {fileID: 0}
+  conditionLogic: {fileID: 0}

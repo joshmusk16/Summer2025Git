@@ -19,6 +19,8 @@ private TimeManager timeManager;
 private ComboBarLogic comboBarLogic;
 
 private RoundCountUI roundCountUI;
+private int roundCountUIDebugAmount = 3;
+
 private RoundTransition roundTransitionAnimation;
 private RoundRewardUI roundRewardUI;
 private RoundTalley roundTalleyUI;
@@ -84,7 +86,7 @@ public void SetupNewRound()
 
     levelManager.ResetRandomLevel();
     programInputManager.EnableInput();
-    roundCountUI.IncrementRoundUI();
+    roundCountUI.IncrementRoundUI(roundCountUIDebugAmount);
     playerTimerLogic.RecordTimeAtRoundStart();
 
     QueueListData.OnProgramAddedToQueue += AfterFirstQueueEvents;

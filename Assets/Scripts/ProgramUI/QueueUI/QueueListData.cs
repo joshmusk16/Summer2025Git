@@ -17,11 +17,12 @@ private ProgramUI attackProgramUI;
 private ProgramUI defenseProgramUI;
 
 private QueueDataCollector queueDataCollector;
+private QueueListUI queueListUI;
 
 public GameObject player;
-public PlayerLogic playerLogic;
-public PlayerTargeting playerTargeting;
-public CustomAnimator playerAnimator;
+private PlayerLogic playerLogic;
+private  PlayerTargeting playerTargeting;
+private CustomAnimator playerAnimator;
 
 public GameObject dashProgramManager;
 
@@ -35,15 +36,18 @@ void Awake()
     attackProgramUI = GameObject.Find("AttackUIManager").GetComponent<ProgramUI>();
     defenseProgramUI = GameObject.Find("DefenseUIManager").GetComponent<ProgramUI>();
     queueDataCollector = FindObjectOfType<QueueDataCollector>();
-
-    if(playerAnimator != null)
-    {
-        playerAnimator.OnAnimationComplete += ContinueQueue;
-    }
+    queueListUI = FindObjectOfType<QueueListUI>();
 
     if(player != null)
     {
         playerLogic = player.GetComponent<PlayerLogic>();
+        playerTargeting = player.GetComponent<PlayerTargeting>();
+        playerAnimator = player.GetComponent<CustomAnimator>();
+    }
+
+    if(playerAnimator != null)
+    {
+        playerAnimator.OnAnimationComplete += ContinueQueue;
     }
 }
 
@@ -105,6 +109,12 @@ public void AddProgramToQueue(ProgramType programType)
     QueueParameter nextQueueProgram = queueDataCollector.CollectQueueData(nextProgramObject, programType);
     queueList.Add(nextQueueProgram);
 
+    //here we create a new queueUIObject and add / reorder queueUI on QueueListData
+    if(queueListUI != null)
+    {
+        queueListUI.AddQueueUIObject(nextQueueProgram);
+    }
+
     UpdateTargetingParameters(nextProgramObject, programType);
 
     if(queueList.Count == 1)
@@ -154,11 +164,12 @@ public void ContinueQueue(ProgramType completedType)
 
     OnProgramCompletion?.Invoke();
 
-    //First, remove and destroy the program that just completed
+    //First, remove and destroy the program that just completed, update QueueListUI
     if(queueList.Count > 0 && queueList[0].programType == completedType)
     {
         Destroy(currentProgram);
         queueList.RemoveAt(0);
+        queueListUI.RemoveFirstQueueUI();
     }
     else
     {
