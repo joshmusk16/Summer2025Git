@@ -9,20 +9,24 @@ public GameObject emptyUIPrefab;
 
 public List<GameObject> queueUIObjects = new();
 public List<Vector2> queueUIPositions = new();
+public List<LerpUIHandler> queueUILerpHandlers = new();
 
 [Header("Spacing Parameters")]
 private const int QUEUEUI_SPACING_THESHOLD = 8; //when the queue exceeds 8 programs, the spacing will decrease
 private const float QUEUEUI_SPACING = 2.5f;
 private const float QUEUEUI_LENGTH = 20f;
 
+private const float LERP_SPEED = 30f;
+private const int SORTING_ORDER = 3;
+
 private void MoveQueueUIObjects()
 {
-    if(queueUIObjects.Count != queueUIPositions.Count) return;
+    if(queueUIObjects.Count != queueUIPositions.Count || 
+    queueUIObjects.Count != queueUILerpHandlers.Count) return;
 
     for(int i = 0; i < queueUIObjects.Count; i++)
     {   
-        queueUIObjects[i].transform.SetParent(queueUIParent.transform);
-        queueUIObjects[i].transform.position = (Vector2)queueUIParent.transform.position + queueUIPositions[i];
+        queueUILerpHandlers[i].LocationLerp((Vector2)queueUIParent.transform.position + queueUIPositions[i], LERP_SPEED);
     }
 }
 
@@ -57,11 +61,19 @@ public void AddQueueUIObject(QueueParameter newQueueProgram)
 {
     Vector2 spawnPosition = Vector2.zero; //temp
     GameObject newQueueUI = Instantiate(emptyUIPrefab, spawnPosition, Quaternion.identity, queueUIParent.transform);
-    newQueueUI.GetComponent<SpriteRenderer>().sprite = newQueueProgram.queueUISprite;
+    SpriteRenderer sr = newQueueUI.GetComponent<SpriteRenderer>();
+    sr.sprite = newQueueProgram.queueUISprite;
+    sr.sortingOrder = queueUIObjects.Count + SORTING_ORDER;
 
     queueUIObjects.Add(newQueueUI);
+    queueUILerpHandlers.Add(newQueueUI.GetComponent<LerpUIHandler>());
 
     GenerateQueueUIPositions();
+
+    //move the newly added program to new position first
+    newQueueUI.transform.SetParent(queueUIParent.transform);
+    newQueueUI.transform.position = (Vector2)queueUIParent.transform.position + queueUIPositions[^1];
+
     MoveQueueUIObjects();
 }
 
@@ -70,6 +82,7 @@ public void RemoveFirstQueueUI()
     if(queueUIObjects.Count == 0) return;
 
     Destroy(queueUIObjects[0]);
+    queueUILerpHandlers.RemoveAt(0);
     queueUIObjects.RemoveAt(0);
 
     GenerateQueueUIPositions();
@@ -85,6 +98,7 @@ private void ClearQueueUIObjects()
         Destroy(obj);
     }
 
+    queueUILerpHandlers.Clear();
     queueUIObjects.Clear();
     queueUIPositions.Clear();
 }
