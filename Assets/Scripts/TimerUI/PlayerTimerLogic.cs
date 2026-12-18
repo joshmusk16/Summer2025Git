@@ -21,8 +21,6 @@ public class PlayerTimerLogic : MonoBehaviour
     void Awake()
     {
         FindDependencies();
-
-        //StartRunningTimer();
     }
 
     private void FindDependencies()
@@ -70,8 +68,8 @@ public class PlayerTimerLogic : MonoBehaviour
 
         if (playerCurrentTime < 0)
         {
-            AnimateHealthBar();
             playerCurrentTime = 0;
+            AnimateHealthBar();
             playerTimerIsRunning = false;
         }
     }
@@ -115,7 +113,7 @@ public class PlayerTimerLogic : MonoBehaviour
     {
         if (hitInfo.damage <= 0) return;
 
-        if (playerCurrentTime - hitInfo.damage > 0)
+        if ((playerCurrentTime - hitInfo.damage) >= 0)
         {
             playerCurrentTime -= hitInfo.damage;
         }
@@ -124,6 +122,7 @@ public class PlayerTimerLogic : MonoBehaviour
             playerCurrentTime = 0;
         }
 
+        playerHealthUI.AnimateDamageColor();
         AnimateHealthBar();
     }
 
@@ -131,7 +130,7 @@ public class PlayerTimerLogic : MonoBehaviour
     {
         if (amount <= 0) return;
 
-        if (playerCurrentTime - amount > 0)
+        if ((playerCurrentTime - amount) > 0)
         {
             playerCurrentTime -= amount;
         }
@@ -156,7 +155,14 @@ public class PlayerTimerLogic : MonoBehaviour
     {
         if (health <= 0) return;
 
-        playerTotalTime -= health;
+        if((playerTotalTime - health) >= 0)
+        {
+            playerTotalTime -= health;            
+        }
+        else
+        {
+            playerTotalTime = 0;
+        }
 
         if (playerCurrentTime > playerTotalTime)
         {

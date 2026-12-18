@@ -84,8 +84,6 @@ public void UpdateUIElement(string input)
         uiHeight = GetTightHeight(symbolSprite) * SYMBOL_SCALE;
     }
 
-    Debug.Log(rightmostX);
-
     uiWidth = Mathf.Abs(rightmostX - uiElementParent.transform.position.x);
 
     uiElementParent.transform.localPosition = Vector3.zero

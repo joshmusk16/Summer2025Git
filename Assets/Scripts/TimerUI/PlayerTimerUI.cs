@@ -31,9 +31,16 @@ public class PlayerTimerUI : MonoBehaviour
 
     private bool isAnimatingColor;
     public Color activeColor;
+    public Color damageColor;
     public Color inactiveColor;
     private Color colorAnimationDestination;
     private const float COLOR_ANIMATION_SPEED = 20f;
+
+    private bool isAnimatingDamageColor;
+    private float currentDamageTime;
+    private const float DAMAGE_ANIMATION_TOTAL_TIME = 0.2f;
+    private const float DAMAGE_ANIMATION_FLASH_TIME = 0.05f;
+    private readonly float[] damageFlashStartTimes = { 0f, 0.1f };
 
     void Start()
     {
@@ -71,13 +78,38 @@ public class PlayerTimerUI : MonoBehaviour
                 isAnimatingColor = false;
             }
         }
+
+        if (isAnimatingDamageColor)
+        {
+            currentDamageTime += Time.deltaTime;
+
+            if (currentDamageTime >= DAMAGE_ANIMATION_TOTAL_TIME)
+            {
+                playerTimerBarSpriteRenderer.color = activeColor;
+                isAnimatingDamageColor = false;
+                return;
+            }
+
+            bool flashing = false;
+            foreach (float start in damageFlashStartTimes)
+            {
+                if (currentDamageTime >= start && currentDamageTime < start + DAMAGE_ANIMATION_FLASH_TIME)
+                {
+                    flashing = true;
+                    break;
+                }
+            }
+
+            playerTimerBarSpriteRenderer.color = flashing ? damageColor : activeColor;
+        }
     }
 
-    public void AnimateHealthChange(float healthChange)
+    public void AnimateHealthChange(float healthChange, bool isTakingDamage = false)
     {
         float scaleX = playerTimerBar.transform.localScale.x;
 
         if (healthChange == scaleX) return;
+        if(healthChange < 0) healthChange = 0;
 
         animationDestination = new Vector2(healthChange, 1f);
         isAnimating = true;
@@ -103,6 +135,12 @@ public class PlayerTimerUI : MonoBehaviour
         if(currentColor == colorAnimationDestination) return;
 
         isAnimatingColor = true;
+    }
+
+    public void AnimateDamageColor()
+    {
+        currentDamageTime = 0f;
+        isAnimatingDamageColor = true;
     }
 
     void SetIntialDigits()

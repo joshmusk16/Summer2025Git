@@ -1,9 +1,7 @@
-
 using System.Collections.Generic;
 using System;
 using UnityEngine;
 
-[RequireComponent(typeof(Program))]
 public class HitBox : CollisionBox
 {
     [Header("Hitbox Properties")]
@@ -25,7 +23,10 @@ public class HitBox : CollisionBox
 
     private void Awake()
     {
-        programData = GetComponent<Program>();
+        if(programData == null)
+        {
+            programData = GetComponent<Program>();            
+        }
     }
 
     protected override void OnDrawGizmos()
@@ -42,7 +43,7 @@ public class HitBox : CollisionBox
         if (!HasMatchingTag(hurtbox)) return false;
 
         // Check multi-hit restrictions
-        if (!multiHit && hitCounts.ContainsKey(hurtbox) && hitCounts[hurtbox] > 0)
+        if (multiHit == false && hitCounts.ContainsKey(hurtbox) && hitCounts[hurtbox] > 0)
             return false;
 
         // Check max hits limit
@@ -67,7 +68,7 @@ public class HitBox : CollisionBox
             foreach (string hurtboxTag in hurtbox.hurtboxTags)
             {
                 if (hitboxTag == hurtboxTag)
-                    return true;
+                return true;
             }
         }
         return false;
@@ -75,7 +76,9 @@ public class HitBox : CollisionBox
 
     public void Hit(HurtBox hurtbox)
     {
-        if (!CanHit(hurtbox)) return;
+        Debug.Log("Hit detected between hitbox on " + gameObject + "and hurtbox on " + hurtbox.gameObject);
+
+        if (CanHit(hurtbox) == false) return;
 
         // Record hit
         lastHitTimes[hurtbox] = Time.time;
@@ -99,7 +102,10 @@ public class HitBox : CollisionBox
         // Trigger events
         hasHitOnce = true;
         
-        HitboxTracker.Instance.CheckForReward(gameObject, programData);
+        if(programData != null)
+        {
+            HitboxTracker.Instance.CheckForReward(gameObject, programData);   
+        }
         
         OnHit?.Invoke(hurtbox, hitInfo);
         Debug.Log(gameObject.name + " is hitting " + hurtbox.name + " at " + Time.time);

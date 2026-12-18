@@ -4,10 +4,10 @@ using UnityEngine;
 public class CollisionManager : MonoBehaviour
 {
 
-    private List<HitBox> ActiveHitboxes = new();
-    private List<HurtBox> ActiveHurtboxes = new();
+    [SerializeField] private List<HitBox> ActiveHitboxes = new();
+    [SerializeField] private List<HurtBox> ActiveHurtboxes = new();
 
-    void Update()
+    void Update() 
     {
         UpdateCollisionBoxLists();
         CheckCollisions();
@@ -23,7 +23,7 @@ public class CollisionManager : MonoBehaviour
                 // so if the parent transform of the hitbox and hurtbox are the same, they won't interact with each other.
                 if (hitbox.transform.root == hurtbox.transform.root)
                 {
-                    continue;   
+                    continue;
                 }
 
                 if (hitbox.Overlaps(hurtbox))

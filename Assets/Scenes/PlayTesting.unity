@@ -2084,6 +2084,7 @@ MonoBehaviour:
   emptyUIPrefab: {fileID: 2023801167326021065, guid: 1032ee60d44dfa643971d40d7494aa1a, type: 3}
   queueUIObjects: []
   queueUIPositions: []
+  queueUILerpHandlers: []
 --- !u!1 &962996296
 GameObject:
   m_ObjectHideFlags: 0
@@ -2844,6 +2845,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2c4382521e908a949818259e337d670d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  ActiveHitboxes: []
+  ActiveHurtboxes: []
 --- !u!4 &1240184829
 Transform:
   m_ObjectHideFlags: 0
@@ -4394,6 +4397,7 @@ MonoBehaviour:
   tens: {fileID: 1240558262}
   hundreds: {fileID: 1380883261}
   activeColor: {r: 1, g: 1, b: 1, a: 1}
+  damageColor: {r: 0.7607844, g: 0.18039216, b: 0.18039216, a: 1}
   inactiveColor: {r: 0.4811321, g: 0.4811321, b: 0.4811321, a: 1}
 --- !u!114 &1850997522
 MonoBehaviour:
@@ -4407,8 +4411,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ae2a3ce848e17714eb1faf9eb8074648, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  playerTotalTime: 20
-  playerCurrentTime: 20
+  playerTotalTime: 40
+  playerCurrentTime: 40
   timerSpeedMultiplier: 2
   playerTimerIsRunning: 0
   timerUpdateInterval: 0.1

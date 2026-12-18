@@ -15,6 +15,8 @@ GameObject:
   - component: {fileID: 5983911933140377619}
   - component: {fileID: 6932647977933494061}
   - component: {fileID: 7426136851458083284}
+  - component: {fileID: 4662975296200568536}
+  - component: {fileID: 2345710255709115861}
   m_Layer: 0
   m_Name: Spinner
   m_TagString: Untagged
@@ -165,7 +167,11 @@ MonoBehaviour:
     - 0.1
     - 0.1
     - 0.1
-    hitboxTimings: []
+    hitboxTimings:
+    - hitbox: {fileID: 4662975296200568536}
+      activationFrames: 0d000000
+    - hitbox: {fileID: 2345710255709115861}
+      activationFrames: 0d000000
     range: 3
     weights: 0a0000000500000002000000
     minTurnsToDeploy: 1
@@ -237,6 +243,54 @@ MonoBehaviour:
   damageNumber: {fileID: 6346796984772630705, guid: 05fdd378e06e92d45bc63124c161eea3, type: 3}
   hurtBox: {fileID: 5983911933140377619}
   verticalSpawnOffset: 2
+--- !u!114 &4662975296200568536
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 543311305836614970}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 78b246ddef1879a42b6c6212ebbc0170, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  offset: {x: 0, y: 2}
+  size: {x: 4, y: 1}
+  isActive: 0
+  showDebugGizmo: 1
+  gizmoColor: {r: 1, g: 0, b: 0, a: 1}
+  damage: 5
+  hitboxTags:
+  - player
+  hasHitOnce: 0
+  multiHit: 1
+  multiHitInterval: 1
+  maxHits: -1
+--- !u!114 &2345710255709115861
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 543311305836614970}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 78b246ddef1879a42b6c6212ebbc0170, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  offset: {x: 0, y: -1.2}
+  size: {x: 4, y: 1}
+  isActive: 0
+  showDebugGizmo: 1
+  gizmoColor: {r: 1, g: 0, b: 0, a: 1}
+  damage: 5
+  hitboxTags:
+  - player
+  hasHitOnce: 0
+  multiHit: 1
+  multiHitInterval: 1
+  maxHits: -1
 --- !u!1001 &5571916415713418142
 PrefabInstance:
   m_ObjectHideFlags: 0

@@ -129,9 +129,9 @@ void RemoveFromQueue(int startingIndex)
     if(startingIndex >= queueList.Count) return;
 
     for(int i = startingIndex; i < queueList.Count; i++)
-        {
-            queueList.RemoveAt(i);
-        }
+    {
+        queueList.RemoveAt(i);
+    }
 }
 
 private void UpdateTargetingParameters(GameObject programObject, ProgramType programType)

@@ -7,9 +7,11 @@ public class DigitUI : MonoBehaviour
 
     public void UpdateNumber(int updateAmount)
     {
-        if (Mathf.Abs(updateAmount) < 10)
+        //Debug.Log("Update amount is " + updateAmount + " for " + gameObject.name);
+
+        if (updateAmount < 10 && updateAmount >= 0)
         {
-        ones.sprite = numberSprites[Mathf.FloorToInt(updateAmount)];   
+            ones.sprite = numberSprites[Mathf.FloorToInt(updateAmount)];   
         }
     }
 }

@@ -89,6 +89,24 @@ public void RemoveFirstQueueUI()
     MoveQueueUIObjects();
 }
 
+//remove all queueUI except first queueUI
+public void RemoveQueueUI()
+{
+    int amount = queueUIObjects.Count;
+
+    if(amount == 0 || amount != queueUILerpHandlers.Count
+    || amount != queueUIPositions.Count) return;
+
+    for(int i = 1; i < amount; i++)
+    {
+        Destroy(queueUIObjects[i]);
+        queueUILerpHandlers.RemoveAt(i);
+        queueUIObjects.RemoveAt(i);
+        queueUIPositions.RemoveAt(i);
+    }
+}
+
+//remove all queueUI
 private void ClearQueueUIObjects()
 {
     if(queueUIObjects.Count == 0) return;
