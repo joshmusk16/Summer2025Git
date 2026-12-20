@@ -17,6 +17,8 @@ public class ProgramListData : MonoBehaviour
 
     private int nextInQueueIndex = 0;
 
+    public ProgramType programType;
+
     void Awake()
     {
         totalProgramAmount = programs.Count;
@@ -152,6 +154,18 @@ public class ProgramListData : MonoBehaviour
         }
 
         totalDeckAmountDisplay.UpdateNumber(totalProgramAmount);
+    }
+
+    public void ResetNextInQueueIndex(ProgramType programTypeLeftInQueue)
+    {
+        if(programType == programTypeLeftInQueue)
+        {
+            nextInQueueIndex = 1;
+        }
+        else
+        {
+            nextInQueueIndex = 0;
+        }
     }
 
     public bool AreProgramsAvailable()

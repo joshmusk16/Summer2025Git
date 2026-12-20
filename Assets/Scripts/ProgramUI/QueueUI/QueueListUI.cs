@@ -97,13 +97,12 @@ public void RemoveQueueUI()
     if(amount == 0 || amount != queueUILerpHandlers.Count
     || amount != queueUIPositions.Count) return;
 
-    for(int i = 1; i < amount; i++)
-    {
-        Destroy(queueUIObjects[i]);
-        queueUILerpHandlers.RemoveAt(i);
-        queueUIObjects.RemoveAt(i);
-        queueUIPositions.RemoveAt(i);
-    }
+    for (int i = 1; i < amount; i++)
+    Destroy(queueUIObjects[i]);
+
+    queueUIObjects.RemoveRange(1, amount - 1);
+    queueUILerpHandlers.RemoveRange(1, amount - 1);
+    queueUIPositions.RemoveRange(1, amount - 1);
 }
 
 //remove all queueUI

@@ -137,7 +137,7 @@ public void EndRound()
 
     programInputManager.DisableInput();
     playerTimerLogic.StopRunningTimer();
-    queueListData.ClearQueue();
+    queueListData.ClearQueue(null);
 
     //Really we want AnimateRoundTransition to happen after the final player/program animation is done playing...
     roundTransitionAnimation.AnimateRoundTransitionIn();

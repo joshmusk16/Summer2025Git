@@ -29,6 +29,14 @@ public GameObject dashProgramManager;
 public static event Action OnProgramAddedToQueue;
 public static event Action OnProgramCompletion;
 
+void Update()
+{
+    if (Input.GetKeyDown(KeyCode.V))
+    {
+        ClearQueue(null);  
+    }    
+}
+
 void Awake()
 {
     attackProgramList = GameObject.Find("AttackUIManager").GetComponent<ProgramListData>();
@@ -51,11 +59,18 @@ void Awake()
     }
 }
 
-public void ClearQueue()
+public void ClearQueue(HitInfo hitInfo)
 {
     if(queueList.Count < 1) return;
     
+    //first, remove QueueParameters from queueList here in QueueListData.cs
     queueList.RemoveRange(1, queueList.Count - 1);
+    //Second correct QueueUI in QueueListUI.cs
+    queueListUI.RemoveQueueUI();
+    //Lastly, correct QueueUI in both instances of ProgramUI.cs
+
+    attackProgramList.ResetNextInQueueIndex(currentProgramType);
+    defenseProgramList.ResetNextInQueueIndex(currentProgramType);
     attackProgramUI.UpdateQueueUIEndofRound(currentProgramType);
     defenseProgramUI.UpdateQueueUIEndofRound(currentProgramType);
 }

@@ -1022,6 +1022,7 @@ MonoBehaviour:
   totalDeckAmountDisplay: {fileID: 344789024}
   player: {fileID: 1523212146}
   playerTargeting: {fileID: 1523212153}
+  programType: 1
 --- !u!114 &611740129
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1042,6 +1043,7 @@ MonoBehaviour:
   uiPositions: []
   queueUIOffsetVector: {x: 2.75, y: 0}
   queuePrefab: {fileID: 7367104391774621381, guid: f82ffdda994e5944886c681c6be19fdd, type: 3}
+  queueUIObjects: []
   mouse: {fileID: 672980304}
   programsListData: {fileID: 611740128}
 --- !u!4 &611740130
@@ -1296,6 +1298,7 @@ MonoBehaviour:
   uiPositions: []
   queueUIOffsetVector: {x: 2.75, y: 0}
   queuePrefab: {fileID: 7367104391774621381, guid: f82ffdda994e5944886c681c6be19fdd, type: 3}
+  queueUIObjects: []
   mouse: {fileID: 672980304}
   programsListData: {fileID: 684479108}
 --- !u!4 &684479107
@@ -1347,6 +1350,7 @@ MonoBehaviour:
   totalDeckAmountDisplay: {fileID: 399228516425387551}
   player: {fileID: 1523212146}
   playerTargeting: {fileID: 1523212153}
+  programType: 0
 --- !u!1 &701312442
 GameObject:
   m_ObjectHideFlags: 0

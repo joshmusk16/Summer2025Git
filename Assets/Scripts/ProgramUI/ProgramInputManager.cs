@@ -57,13 +57,13 @@ public class ProgramInputManager : MonoBehaviour
 
         if (canUseProgram && inputIsAllowed)
         {
-            if (Input.GetKeyDown(ATTACK_KEY) && attackProgramList.AreProgramsAvailable())
+            if (Input.GetKeyDown(ATTACK_KEY))
             {
                 queueProgramList.AddProgramToQueue(ProgramType.Attack);
                 isAttacking = true;
             }
 
-            if (Input.GetKeyDown(DEFENSE_KEY) && defenseProgramList.AreProgramsAvailable())
+            if (Input.GetKeyDown(DEFENSE_KEY))
             {
                 queueProgramList.AddProgramToQueue(ProgramType.Defense);
                 isDefending = true;

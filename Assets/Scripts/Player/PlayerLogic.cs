@@ -22,6 +22,8 @@ public class PlayerLogic : MonoBehaviour
     public event Action PlayerChangedPosition;
     private int currentMouseLeftOrRight = 1;
 
+    private QueueListData queueListData;
+
     //start method for debugging, ideally the idle animation is started and stopped manually upon other animations ending
 
     void Awake()
@@ -30,10 +32,13 @@ public class PlayerLogic : MonoBehaviour
         playerAnimator = gameObject.GetComponent<CustomAnimator>();
         playerTimerLogic = FindObjectOfType<PlayerTimerLogic>();
         tileGrid = FindObjectOfType<TileGrid>();
+
+        queueListData = FindObjectOfType<QueueListData>();
         
         if (playerHurtBox != null)
         {
             playerHurtBox.OnHit += playerTimerLogic.RemovePlayerTimeOnHit;
+            playerHurtBox.OnHit += queueListData.ClearQueue;
         }
 
         StartIdleAnimation(ProgramType.Other);
@@ -117,5 +122,6 @@ public class PlayerLogic : MonoBehaviour
     private void OnDestroy()
     {
         playerHurtBox.OnHit -= playerTimerLogic.RemovePlayerTimeOnHit;
+        playerHurtBox.OnHit -= queueListData.ClearQueue;
     }
 }

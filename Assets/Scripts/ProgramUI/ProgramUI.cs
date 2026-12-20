@@ -1,5 +1,7 @@
 using System;
 using System.Collections.Generic;
+using Unity.VisualScripting;
+using UnityEditor;
 using UnityEngine;
 
 public class ProgramUI : MonoBehaviour
@@ -25,8 +27,8 @@ public class ProgramUI : MonoBehaviour
     [Header("Queue UI Elements")]
     public Vector2 queueUIOffsetVector;
     public GameObject queuePrefab;
-    private Dictionary<GameObject, bool> queueUIStates = new();
-    private List<GameObject> queueUIObjects = new();
+    public Dictionary<GameObject, bool> queueUIStates = new();
+    public List<GameObject> queueUIObjects = new();
     private List<Vector2> queueUIPositions = new();
 
     [Header("Dependencies")]
@@ -57,6 +59,14 @@ public class ProgramUI : MonoBehaviour
 
     void Update()
     {
+        if (Input.GetKeyDown(KeyCode.C))
+        {
+            foreach(GameObject obj in queueUIObjects)
+            {
+                Debug.Log(gameObject.name + "'s " + obj + "state is " + queueUIStates[obj]);
+            }
+        }
+
         UpdateMouseHoverStates();
 
         if (programInputManager != null && programInputManager.inSlowTimeMode == true)
