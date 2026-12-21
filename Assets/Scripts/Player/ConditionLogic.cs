@@ -1,4 +1,3 @@
-
 using UnityEngine;
 
 public class ConditionLogic : MonoBehaviour
@@ -7,12 +6,7 @@ public class ConditionLogic : MonoBehaviour
 private int currentConditionAmount = 0;
 private int conditionsDropped = 0;
 private int highestConditionCombo = 0;
-private SymbolTextElement conditionMeterUI;
-
-private void FindDependencies()
-{
-    if(conditionMeterUI == null) conditionMeterUI = gameObject.GetComponent<SymbolTextElement>();    
-}
+public SymbolTextElement conditionMeterUI;
 
 private void Awake()
 {
@@ -57,7 +51,6 @@ public int GetHighestCondition()
 
 private void UpdateConditionMeterUI(string text)
 {
-    FindDependencies();
     conditionMeterUI.UpdateUIElement(text);
 }
 

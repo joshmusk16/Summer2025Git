@@ -6,6 +6,10 @@ using UnityEngine.U2D;
 public class ComboBarUI : SpriteSampling
 {
 
+/// <summary>
+/// CURRENTLY UNUSED KEEPING FOR RECORD / CAN BE REMOVED (12/21/2026)
+/// </summary>
+
 public GameObject emptyObject;
 public SpriteAtlas numberAtlas;
 private GameObject numberParent;
@@ -32,15 +36,6 @@ public static event Action OnComboUpdate;
 void Awake()
 {
     FindNumberWidths();
-}
-
-//Update for debugging
-void Update()
-{
-    if (Input.GetKeyDown(KeyCode.N))
-    {
-        UpdateComboNumberUI(UnityEngine.Random.Range(1, 200));       
-    }
 }
 
 void FindNumberWidths()

@@ -80,7 +80,7 @@ public void SetupNewRound()
     roundTalleyUI.ResetRoundTalleyUI();
     roundRewardUI.ResetRewardUI();
 
-    //timeManager.ResetGameSpeed();
+    timeManager.ResetGameSpeed();
     comboBarLogic.ResetComboBar();
     conditionLogic.ResetConditionMeter(true);
 

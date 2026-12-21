@@ -6,7 +6,7 @@ public class ComboBarLogic : MonoBehaviour
 public static int currentCombo;
 private const int MAX_COMBO_ALLOWED = 500;
 public const int STARTING_COMBO_AMOUNT = 1;
-public ComboBarUI comboBarUI;
+public SymbolTextElement comboBarUI;
 
 void Start()
 {
@@ -18,7 +18,7 @@ public void ResetComboBar()
     if(STARTING_COMBO_AMOUNT > 0 && STARTING_COMBO_AMOUNT < MAX_COMBO_ALLOWED)
     {
         currentCombo = STARTING_COMBO_AMOUNT;
-        comboBarUI.UpdateComboNumberUI(currentCombo);   
+        comboBarUI.UpdateUIElement(currentCombo.ToString());   
     }
 }
 
@@ -33,7 +33,7 @@ private void AddToCombo(int amount)
         currentCombo = MAX_COMBO_ALLOWED;
     }
 
-    comboBarUI.UpdateComboNumberUI(currentCombo); 
+    comboBarUI.UpdateUIElement(currentCombo.ToString()); 
 }
 
 private void RemoveFromCombo(int amount)
@@ -47,7 +47,7 @@ private void RemoveFromCombo(int amount)
         currentCombo = 0;
     }
 
-    comboBarUI.UpdateComboNumberUI(currentCombo); 
+    comboBarUI.UpdateUIElement(currentCombo.ToString()); 
 }
 
 private void MultiplyCombo(float amount)
@@ -63,7 +63,7 @@ private void MultiplyCombo(float amount)
         currentCombo = MAX_COMBO_ALLOWED;
     }
 
-    comboBarUI.UpdateComboNumberUI(currentCombo); 
+    comboBarUI.UpdateUIElement(currentCombo.ToString()); 
 }
 
 private void DivideCombo(int amount)
@@ -79,7 +79,7 @@ private void DivideCombo(int amount)
         currentCombo = MAX_COMBO_ALLOWED;
     }
     
-    comboBarUI.UpdateComboNumberUI(currentCombo); 
+    comboBarUI.UpdateUIElement(currentCombo.ToString());  
 }
 
 //Types: Adding to combo = 1, Removing from combo = 2, multiply combo = 3, divide combo = 4.
