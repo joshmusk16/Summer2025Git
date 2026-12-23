@@ -1135,6 +1135,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 746954336410844439, guid: 49d5134762233a7418d4dd5080487824, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1109138189}
+    - targetCorrespondingSourceObject: {fileID: 746954336410844439, guid: 49d5134762233a7418d4dd5080487824, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1109138194}
   m_SourcePrefab: {fileID: 100100000, guid: 49d5134762233a7418d4dd5080487824, type: 3}
 --- !u!224 &619803032 stripped
 RectTransform:
@@ -2054,6 +2057,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   comboBarUI: {fileID: 1109138189}
+  comboBarAnimation: {fileID: 1109138194}
 --- !u!114 &946077041
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2067,6 +2071,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   uiElement: {fileID: 2061049003}
+  timeStatAnimation: {fileID: 2061049008}
 --- !u!114 &946077042
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2080,6 +2085,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   uiElement: {fileID: 959127687}
+  moneyStatAnimation: {fileID: 959127692}
 --- !u!114 &946077043
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2200,6 +2206,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 746954336410844439, guid: 49d5134762233a7418d4dd5080487824, type: 3}
       insertIndex: -1
       addedObject: {fileID: 959127687}
+    - targetCorrespondingSourceObject: {fileID: 746954336410844439, guid: 49d5134762233a7418d4dd5080487824, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 959127692}
   m_SourcePrefab: {fileID: 100100000, guid: 49d5134762233a7418d4dd5080487824, type: 3}
 --- !u!224 &959127682 stripped
 RectTransform:
@@ -2231,6 +2240,25 @@ MonoBehaviour:
   TEXT_SCALE: 0.65
   SYMBOL_SCALE: 1.2
   SORTING_ORDER: 10
+--- !u!114 &959127692
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 798758569}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fa77974b73e5b6948958ad0fc6427d76, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  emptyTextObject: {fileID: 8356534165043846870, guid: 4c2344ced007c1f4bbc817206562ad3b, type: 3}
+  lerpDestination: {x: 0, y: 2, z: 0}
+  lerpSpeed: 7
+  X_TEXT_OFFSET: -1
+  Y_TEXT_OFFSET: -0.2
+  TEXT_SCALE: 1
+  SORTING_ORDER: -2
 --- !u!1 &962996296
 GameObject:
   m_ObjectHideFlags: 0
@@ -2545,6 +2573,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 746954336410844439, guid: 49d5134762233a7418d4dd5080487824, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2061049003}
+    - targetCorrespondingSourceObject: {fileID: 746954336410844439, guid: 49d5134762233a7418d4dd5080487824, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2061049008}
   m_SourcePrefab: {fileID: 100100000, guid: 49d5134762233a7418d4dd5080487824, type: 3}
 --- !u!224 &996505176 stripped
 RectTransform:
@@ -2747,6 +2778,25 @@ MonoBehaviour:
   TEXT_SCALE: 0.65
   SYMBOL_SCALE: 0.8
   SORTING_ORDER: 10
+--- !u!114 &1109138194
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1109138184}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fa77974b73e5b6948958ad0fc6427d76, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  emptyTextObject: {fileID: 8356534165043846870, guid: 4c2344ced007c1f4bbc817206562ad3b, type: 3}
+  lerpDestination: {x: 0, y: 2, z: 0}
+  lerpSpeed: 6
+  X_TEXT_OFFSET: -1
+  Y_TEXT_OFFSET: -0.2
+  TEXT_SCALE: 1
+  SORTING_ORDER: -2
 --- !u!1001 &1155204018
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4992,6 +5042,25 @@ MonoBehaviour:
   TEXT_SCALE: 0.65
   SYMBOL_SCALE: 1
   SORTING_ORDER: 10
+--- !u!114 &2061049008
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2061048998}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fa77974b73e5b6948958ad0fc6427d76, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  emptyTextObject: {fileID: 8356534165043846870, guid: 4c2344ced007c1f4bbc817206562ad3b, type: 3}
+  lerpDestination: {x: 0, y: 2, z: 0}
+  lerpSpeed: 7
+  X_TEXT_OFFSET: -2
+  Y_TEXT_OFFSET: -0.2
+  TEXT_SCALE: 1
+  SORTING_ORDER: -2
 --- !u!1 &2108919442
 GameObject:
   m_ObjectHideFlags: 0

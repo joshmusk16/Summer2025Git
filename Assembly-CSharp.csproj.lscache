@@ -64,9 +64,6 @@ Assets/Scripts/
   HitboxTracker.cs
   HitInfo.cs
   HurtBox.cs
- ComboBar/
-  ComboBarLogic.cs
-  ComboBarUI.cs
  DashCharge/DashChargeFiring.cs
  DevMenu/
   Button.cs
@@ -103,8 +100,12 @@ Assets/Scripts/
   SymbolTextElement.cs
   TextElement.cs
  Player/
-  ConditionLogic.cs
-  MoneyLogic.cs
+  PlayerStats/
+   ComboBarLogic.cs
+   ConditionLogic.cs
+   MoneyLogic.cs
+   StatsAnimation.cs
+  Time/TimeManager.cs
   PlayerLogic.cs
   PlayerMovement.cs
   PlayerTargeting.cs
@@ -139,7 +140,6 @@ Assets/Scripts/
   RoundRewardUI.cs
   RoundTalley.cs
   RoundTransition.cs
- Time/TimeManager.cs
  TimerUI/
   PlayerTimerLogic.cs
   PlayerTimerUI.cs

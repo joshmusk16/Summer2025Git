@@ -30,7 +30,6 @@ public class EnemyHealthBar : MonoBehaviour
             healthBarSprite.color = defaultColor;
         }
 
-        ComboBarUI.OnComboUpdate += UpdateHealthColor;
         UpdateHealthBar();
     }
 
@@ -63,10 +62,4 @@ public class EnemyHealthBar : MonoBehaviour
     {
         
     }
-
-    void OnDestroy()
-    {
-        ComboBarUI.OnComboUpdate -= UpdateHealthColor;
-    }
-
 }

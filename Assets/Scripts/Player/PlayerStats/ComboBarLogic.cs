@@ -7,6 +7,7 @@ public static int currentCombo;
 private const int MAX_COMBO_ALLOWED = 500;
 public const int STARTING_COMBO_AMOUNT = 1;
 public SymbolTextElement comboBarUI;
+public StatsAnimation comboBarAnimation;
 
 void Start()
 {
@@ -27,6 +28,7 @@ private void AddToCombo(int amount)
     if(amount > 0 && currentCombo + amount < MAX_COMBO_ALLOWED)
     {
         currentCombo += amount;
+        comboBarAnimation.StartStatAnimation("+" + amount);
     }
     else if(currentCombo + amount > MAX_COMBO_ALLOWED)
     {
@@ -41,6 +43,7 @@ private void RemoveFromCombo(int amount)
     if(amount >= 0 && currentCombo - amount > 0)
     {
         currentCombo -= amount;
+        comboBarAnimation.StartStatAnimation("-" + amount);
     }
     else if(currentCombo - amount <= 0)
     {
@@ -57,6 +60,7 @@ private void MultiplyCombo(float amount)
     if(amount > 1 && newComboAmount < MAX_COMBO_ALLOWED)
     {
         currentCombo = newComboAmount;
+        comboBarAnimation.StartStatAnimation("*" + amount);
     }
     else if(newComboAmount > MAX_COMBO_ALLOWED)
     {
@@ -73,6 +77,7 @@ private void DivideCombo(int amount)
     if(amount > 1 && newComboAmount < MAX_COMBO_ALLOWED)
     {
         currentCombo = newComboAmount;
+        //comboBarAnimation.StartStatAnimation("/" + amount);
     }
     else if(newComboAmount > MAX_COMBO_ALLOWED)
     {

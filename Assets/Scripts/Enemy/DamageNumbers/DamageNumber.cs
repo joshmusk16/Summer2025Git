@@ -32,7 +32,7 @@ public class DamageNumber : MonoBehaviour
         gameObject.GetComponent<LerpUIHandler>().LocationLerp(parent.transform.position + new Vector3(0f, 1.2f), 10);
     }
 
-    public void DestroyNumber()
+    public void DestroyNumber(GameObject obj)
     {
         Destroy(gameObject);
     }

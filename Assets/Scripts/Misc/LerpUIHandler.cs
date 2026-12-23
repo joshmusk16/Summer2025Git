@@ -30,7 +30,7 @@ public class LerpUIHandler : MonoBehaviour
     private float elasticDuration;
     private float elasticElapsedTime;
 
-    public event Action OnLocationLerpFinish;
+    public event Action<GameObject> OnLocationLerpFinish;
     public event Action OnRectTransformScaleFinish;
 
     void Update()
@@ -42,7 +42,7 @@ public class LerpUIHandler : MonoBehaviour
             if (Vector2.Distance(transform.position, locationDestination) < 0.01f)
             {
                 transform.position = locationDestination;
-                OnLocationLerpFinish?.Invoke();
+                OnLocationLerpFinish?.Invoke(gameObject);
                 isLerping = false;
             }
         }

@@ -17,6 +17,7 @@ public class TimeManager : MonoBehaviour
 
     private ProgramInputManager programInputManager;
     public SymbolTextElement uiElement;
+    public StatsAnimation timeStatAnimation;
 
     void Awake()
     {
@@ -84,6 +85,7 @@ public class TimeManager : MonoBehaviour
         {
             currentTimeMultiplier += amount;
             timeMultiplier = currentTimeMultiplier;
+            timeStatAnimation.StartStatAnimation("+" + amount);
             UpdateTimeSpeedUI();
         }
     }
@@ -96,6 +98,7 @@ public class TimeManager : MonoBehaviour
         {
             currentTimeMultiplier -= amount;
             timeMultiplier = currentTimeMultiplier;
+            timeStatAnimation.StartStatAnimation("-" + amount);
             UpdateTimeSpeedUI();
         }
     }
