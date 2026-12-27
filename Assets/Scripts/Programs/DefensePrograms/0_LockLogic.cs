@@ -26,12 +26,12 @@ public class LockLogic : Program
 
     void DisableHitbox(int frame, ProgramType type)
     {
-        if (frame == hitBoxDeactivationFrame && type == programType) player.DisablePlayerHitbox();
+        if (frame == hitBoxDeactivationFrame && type == programType) player.DisablePlayerHurtbox();
     }
 
     void EnableHitbox(int frame, ProgramType type)
     {
-        if (frame == hitBoxActivationFrame && type == programType) player.EnablePlayerHitbox();
+        if (frame == hitBoxActivationFrame && type == programType) player.EnablePlayerHurtbox();
     }
 
     void OnDestroy()

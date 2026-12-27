@@ -10,6 +10,7 @@ public class PlayerTimerLogic : MonoBehaviour
 
     [SerializeField] private bool playerTimerIsRunning = false;
     
+    private RoundManager roundManager;
     private PlayerTimerUI playerHealthUI;
     private ProgramInputManager programInputManager;
 
@@ -25,6 +26,7 @@ public class PlayerTimerLogic : MonoBehaviour
 
     private void FindDependencies()
     {
+        roundManager = FindObjectOfType<RoundManager>();
         playerHealthUI = FindObjectOfType<PlayerTimerUI>();
         programInputManager = FindObjectOfType<ProgramInputManager>();
 
@@ -70,6 +72,8 @@ public class PlayerTimerLogic : MonoBehaviour
         {
             playerCurrentTime = 0;
             AnimateHealthBar();
+            
+            roundManager.OnPlayerDeath();
             playerTimerIsRunning = false;
         }
     }
@@ -120,6 +124,7 @@ public class PlayerTimerLogic : MonoBehaviour
         else
         {
             playerCurrentTime = 0;
+            roundManager.OnPlayerDeath();
         }
 
         playerHealthUI.AnimateDamageColor();
@@ -137,6 +142,7 @@ public class PlayerTimerLogic : MonoBehaviour
         else
         {
             playerCurrentTime = 0;
+            roundManager.OnPlayerDeath();
         }
 
         AnimateHealthBar();

@@ -13,6 +13,10 @@ public class PlayerLogic : MonoBehaviour
     public Sprite[] idleSprites;
     public float[] idleFrames;
 
+    [Header("Player Death Info")]
+    public Sprite[] deathSprites;
+    public float[] deathFrames;
+
     [Header("Player Tile Info")]
     private TileGrid tileGrid;
     private GameObject currentTile = null;
@@ -46,13 +50,13 @@ public class PlayerLogic : MonoBehaviour
 
     #region Player HurtBox Methods
 
-    public void EnablePlayerHitbox()
+    public void EnablePlayerHurtbox()
     {
         if (playerHurtBox == null || playerHurtBox.isActive == true) return;
         playerHurtBox.isActive = true;
     }
 
-    public void DisablePlayerHitbox()
+    public void DisablePlayerHurtbox()
     {
         if (playerHurtBox == null || playerHurtBox.isActive == false) return;
         playerHurtBox.isActive = false;
@@ -65,6 +69,13 @@ public class PlayerLogic : MonoBehaviour
         if(playerAnimator == null) playerAnimator = gameObject.GetComponent<CustomAnimator>();
 
         playerAnimator.PlayAnimation(idleSprites, idleFrames, animType, true);
+    }
+
+    public void StartDeathAnimation()
+    {
+        if(playerAnimator == null) playerAnimator = gameObject.GetComponent<CustomAnimator>();
+
+        playerAnimator.PlayAnimation(deathSprites, deathFrames, ProgramType.Other, false);
     }
 
     //returns -1 for mouse left of the player and 1 for mouse right of the player

@@ -12,6 +12,8 @@ public static event Action OnAllEnemiesCleared;
 [Header("Dependencies")]
 private QueueListData queueListData;
 private PlayerTimerLogic playerTimerLogic;
+private PlayerLogic playerLogic;
+private PlayerMovement playerMovement;
 private LevelCollection levelManager;
 private ProgramInputManager programInputManager;
 
@@ -50,6 +52,8 @@ private void FindDependencies()
 {
     if(queueListData != null 
     && playerTimerLogic != null
+    && playerLogic != null
+    && playerMovement != null
     && levelManager != null
     && programInputManager != null
     && timeManager != null
@@ -62,6 +66,8 @@ private void FindDependencies()
 
     queueListData = FindObjectOfType<QueueListData>();
     playerTimerLogic = FindObjectOfType<PlayerTimerLogic>();
+    playerLogic = FindObjectOfType<PlayerLogic>();
+    playerMovement = FindObjectOfType<PlayerMovement>();
     levelManager = FindObjectOfType<LevelCollection>();
     programInputManager = FindObjectOfType<ProgramInputManager>();
     timeManager = FindObjectOfType<TimeManager>();
@@ -144,6 +150,16 @@ public void EndRound()
     roundTransitionAnimation.OnAnimationInFinish += AfterRoundTransitionIn;
     
     //SetupNewRound();
+}
+
+public void OnPlayerDeath()
+{
+    FindDependencies();   
+
+    programInputManager.DisableInput();
+    playerLogic.DisablePlayerHurtbox();
+    playerMovement.StopPlayerMovement();
+    playerLogic.StartDeathAnimation();
 }
 
 #region Enemy Tracker Methods

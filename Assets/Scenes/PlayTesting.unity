@@ -3912,6 +3912,40 @@ MonoBehaviour:
   - 0.3
   - 0.3
   - 0.3
+  deathSprites:
+  - {fileID: 1423569816, guid: 831b06a9e9fa16f4f83542e2cda221fe, type: 3}
+  - {fileID: -1381371827, guid: 831b06a9e9fa16f4f83542e2cda221fe, type: 3}
+  - {fileID: 1070375013, guid: 831b06a9e9fa16f4f83542e2cda221fe, type: 3}
+  - {fileID: -1553166332, guid: 831b06a9e9fa16f4f83542e2cda221fe, type: 3}
+  - {fileID: -296637288, guid: 831b06a9e9fa16f4f83542e2cda221fe, type: 3}
+  - {fileID: -1617116689, guid: 831b06a9e9fa16f4f83542e2cda221fe, type: 3}
+  - {fileID: -224077025, guid: 831b06a9e9fa16f4f83542e2cda221fe, type: 3}
+  - {fileID: 425758985, guid: 831b06a9e9fa16f4f83542e2cda221fe, type: 3}
+  - {fileID: 350413254, guid: 831b06a9e9fa16f4f83542e2cda221fe, type: 3}
+  - {fileID: -392959122, guid: 831b06a9e9fa16f4f83542e2cda221fe, type: 3}
+  - {fileID: -978314171, guid: 831b06a9e9fa16f4f83542e2cda221fe, type: 3}
+  - {fileID: -1011884814, guid: 831b06a9e9fa16f4f83542e2cda221fe, type: 3}
+  - {fileID: -326058425, guid: 831b06a9e9fa16f4f83542e2cda221fe, type: 3}
+  - {fileID: -1105155327, guid: 831b06a9e9fa16f4f83542e2cda221fe, type: 3}
+  - {fileID: -391611728, guid: 831b06a9e9fa16f4f83542e2cda221fe, type: 3}
+  - {fileID: 0}
+  deathFrames:
+  - 0.05
+  - 0.05
+  - 0.05
+  - 0.05
+  - 0.05
+  - 0.05
+  - 0.05
+  - 0.05
+  - 0.05
+  - 0.05
+  - 0.05
+  - 0.05
+  - 0.05
+  - 0.05
+  - 0.05
+  - 0.05
 --- !u!114 &1523212151
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4823,8 +4857,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ae2a3ce848e17714eb1faf9eb8074648, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  playerTotalTime: 40
-  playerCurrentTime: 40
+  playerTotalTime: 10
+  playerCurrentTime: 10
   timerSpeedMultiplier: 2
   playerTimerIsRunning: 0
   timerUpdateInterval: 0.1
