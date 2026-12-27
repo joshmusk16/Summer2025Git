@@ -30,35 +30,39 @@ public class PlayerLogic : MonoBehaviour
 
     //start method for debugging, ideally the idle animation is started and stopped manually upon other animations ending
 
-    void Awake()
+    void FindDependencies()
     {
+        if(
+        playerHurtBox != null
+        && playerAnimator != null
+        && playerTimerLogic != null
+        && tileGrid != null
+        && queueListData != null) return;
+
         playerHurtBox = gameObject.GetComponent<HurtBox>();
         playerAnimator = gameObject.GetComponent<CustomAnimator>();
         playerTimerLogic = FindObjectOfType<PlayerTimerLogic>();
         tileGrid = FindObjectOfType<TileGrid>();
-
         queueListData = FindObjectOfType<QueueListData>();
         
         if (playerHurtBox != null)
         {
             playerHurtBox.OnHit += playerTimerLogic.RemovePlayerTimeOnHit;
-            playerHurtBox.OnHit += queueListData.ClearQueue;
+            playerHurtBox.OnHit += ClearQueueOnHit;
         }
-
-        StartIdleAnimation(ProgramType.Other);
     }
 
     #region Player HurtBox Methods
 
     public void EnablePlayerHurtbox()
     {
-        if (playerHurtBox == null || playerHurtBox.isActive == true) return;
+        if (playerHurtBox == null || playerHurtBox.isActive == true) FindDependencies();
         playerHurtBox.isActive = true;
     }
 
     public void DisablePlayerHurtbox()
     {
-        if (playerHurtBox == null || playerHurtBox.isActive == false) return;
+        if (playerHurtBox == null || playerHurtBox.isActive == false) FindDependencies();
         playerHurtBox.isActive = false;
     }
 
@@ -66,16 +70,21 @@ public class PlayerLogic : MonoBehaviour
 
     public void StartIdleAnimation(ProgramType animType)
     {
-        if(playerAnimator == null) playerAnimator = gameObject.GetComponent<CustomAnimator>();
+        if(playerAnimator == null) FindDependencies();
 
         playerAnimator.PlayAnimation(idleSprites, idleFrames, animType, true);
     }
 
     public void StartDeathAnimation()
     {
-        if(playerAnimator == null) playerAnimator = gameObject.GetComponent<CustomAnimator>();
+        if(playerAnimator == null) FindDependencies();
 
         playerAnimator.PlayAnimation(deathSprites, deathFrames, ProgramType.Other, false);
+    }
+
+    public void ClearQueueOnHit(HitInfo hitInfo)
+    {
+        queueListData.ClearQueue(null, 1);
     }
 
     //returns -1 for mouse left of the player and 1 for mouse right of the player
@@ -99,9 +108,9 @@ public class PlayerLogic : MonoBehaviour
 
     public void RecordPlayerTilePosition()
     {
-        if(tileGrid == null) tileGrid = FindObjectOfType<TileGrid>();
+        if(tileGrid == null) FindDependencies();
 
-        GameObject nearestTile = tileGrid.FindNearestTileToGameObject(gameObject);
+        GameObject nearestTile = tileGrid.GetNearestTileToGameObject(gameObject);
 
         if(previousTile == null)
         {
@@ -133,6 +142,6 @@ public class PlayerLogic : MonoBehaviour
     private void OnDestroy()
     {
         playerHurtBox.OnHit -= playerTimerLogic.RemovePlayerTimeOnHit;
-        playerHurtBox.OnHit -= queueListData.ClearQueue;
+        playerHurtBox.OnHit -= ClearQueueOnHit;
     }
 }

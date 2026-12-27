@@ -193,6 +193,13 @@ public class PlayerTimerLogic : MonoBehaviour
         }
     }
 
+    public void ResetTimerBar()
+    {
+        StopRunningTimer();
+        playerCurrentTime = playerTotalTime;
+        AnimateHealthBar();
+    }
+
     public void IncreaseTimerSpeedMultiplier()
     {
         timerSpeedMultiplier += TIMER_SPEED_SLOWMODE_DIFFERENCE;

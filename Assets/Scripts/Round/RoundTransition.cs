@@ -17,7 +17,7 @@ public GameObject bottomRightObject;
 private List<GameObject> transitionGameObjects = new();
 private List<Image> imageComponents = new();
 private List<LerpUIHandler> lerpUIHandlers = new();
-private LerpUIHandler animationTrackingReference;
+public LerpUIHandler animationTrackingReference;
 
 private Vector2 screenCenterPosition; //Destination for all objects translations
 private DualCameraManager.ScreenCorners uiScreenCorners;
@@ -66,6 +66,8 @@ public void AnimateRoundTransitionIn()
 
 public void AnimateRoundTransitionOut()
 {
+    if(animationTrackingReference == null) return;
+
     foreach(LerpUIHandler lerpHandler in lerpUIHandlers)
     {
         lerpHandler.RectTransformScaleLerp(transitionOutScale, TRANSITION_OUT_ANIMATION_SPEED);

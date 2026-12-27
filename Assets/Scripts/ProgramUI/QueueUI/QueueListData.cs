@@ -33,7 +33,7 @@ void Update()
 {
     if (Input.GetKeyDown(KeyCode.V))
     {
-        ClearQueue(null);  
+        ClearQueue(null, 1);  
     }    
 }
 
@@ -59,20 +59,28 @@ void Awake()
     }
 }
 
-public void ClearQueue(HitInfo hitInfo)
+public void ClearQueue(HitInfo hitInfo, int startingIndex = 1) //starting index should always be 0 or 1
 {
-    if(queueList.Count < 1) return;
+    if((startingIndex != 0 && startingIndex != 1)
+    || queueList.Count <= 0) return;
     
     //first, remove QueueParameters from queueList here in QueueListData.cs
-    queueList.RemoveRange(1, queueList.Count - 1);
+    queueList.RemoveRange(startingIndex, queueList.Count - startingIndex);       
     //Second correct QueueUI in QueueListUI.cs
-    queueListUI.RemoveQueueUI();
+    queueListUI.RemoveQueueUI(startingIndex);
     //Lastly, correct QueueUI in both instances of ProgramUI.cs
 
-    attackProgramList.ResetNextInQueueIndex(currentProgramType);
-    defenseProgramList.ResetNextInQueueIndex(currentProgramType);
-    attackProgramUI.UpdateQueueUIEndofRound(currentProgramType);
-    defenseProgramUI.UpdateQueueUIEndofRound(currentProgramType);
+    ProgramType type = ProgramType.Other;
+
+    if(startingIndex == 1)
+    {
+        type = currentProgramType;
+    }
+
+    attackProgramList.ResetNextInQueueIndex(type);
+    defenseProgramList.ResetNextInQueueIndex(type);
+    attackProgramUI.UpdateQueueUIEndofRound(type);
+    defenseProgramUI.UpdateQueueUIEndofRound(type);  
 }
 
 public Vector2 EndOfQueueDestination()

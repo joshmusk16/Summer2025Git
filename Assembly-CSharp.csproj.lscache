@@ -137,6 +137,7 @@ Assets/Scripts/
    ShopTransition.cs
   RoundCountUI.cs
   RoundManager.cs
+  RoundResetUI.cs
   RoundRewardUI.cs
   RoundTalley.cs
   RoundTransition.cs

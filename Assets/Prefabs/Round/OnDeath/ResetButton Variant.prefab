@@ -96,6 +96,14 @@ PrefabInstance:
       propertyPath: textInput
       value: RESET
       objectReference: {fileID: 0}
+    - target: {fileID: 8017722024675598375, guid: 74bd4b4263930a94891718fc149aaa35, type: 3}
+      propertyPath: buttonOffsetBuffer
+      value: 0.35
+      objectReference: {fileID: 0}
+    - target: {fileID: 8075758796701230725, guid: 74bd4b4263930a94891718fc149aaa35, type: 3}
+      propertyPath: TEXT_SCALE
+      value: 0.75
+      objectReference: {fileID: 0}
     - target: {fileID: 8075758796701230725, guid: 74bd4b4263930a94891718fc149aaa35, type: 3}
       propertyPath: SYMBOL_SCALE
       value: 0

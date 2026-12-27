@@ -39,7 +39,7 @@ public class CustomAnimator : MonoBehaviour
     public HitboxTiming[] animHitboxTimings;
     private HashSet<HitBox> activeHitboxes = new HashSet<HitBox>();
 
-    private void Awake()
+    private void FindDependencies()
     {
         if (spriteRenderer == null)
             spriteRenderer = GetComponent<SpriteRenderer>();
@@ -287,8 +287,10 @@ public class CustomAnimator : MonoBehaviour
         SetCurrentFrame(currentFrameIndex);
     }
 
-        private void SetCurrentFrame(int frameIndex)
+    private void SetCurrentFrame(int frameIndex)
     {
+        if(spriteRenderer == null) FindDependencies();
+
         if (currentSprites != null && frameIndex < currentSprites.Length && frameIndex >= 0)
         {
             spriteRenderer.sprite = currentSprites[frameIndex];

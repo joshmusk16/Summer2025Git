@@ -34,7 +34,7 @@ void Update()
     }                
 }
 
-private void GenerateRoundUI(int amountOfUI)
+public void GenerateRoundUI(int amountOfUI)
 {
     DestroyUIObjects();
 

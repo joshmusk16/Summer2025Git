@@ -41,4 +41,11 @@ public void DecreaseMoney(int amount)
     moneyStatAnimation.StartStatAnimation("-" + deducted);
     UpdateMoneyUI(currentMoney);
 }
+
+public void ResetMoney()
+{
+    currentMoney = 0;
+    UpdateMoneyUI(currentMoney); 
+}
+
 }

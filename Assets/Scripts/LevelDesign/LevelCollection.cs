@@ -91,9 +91,9 @@ public class LevelCollection : MonoBehaviour
 
         GameObject randomTile = validTiles[Random.Range(0, validTiles.Count)];
         Vector2 randomTilePos = randomTile.transform.position;
-        playerLogic.RecordPlayerTilePosition();
         playerTargeting.ResetTargetingOrigin(randomTilePos);
         Vector3 spawnPosition = randomTilePos;
+        playerLogic.RecordPlayerTilePosition();
         player.transform.position = spawnPosition;
     }
 

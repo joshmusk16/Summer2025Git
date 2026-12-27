@@ -52,7 +52,7 @@ private void Update() //Update for debugging
     }
 }
 
-    private void GenerateCanvasAndButtons(Vector2 parentPosition)
+private void GenerateCanvasAndButtons(Vector2 parentPosition)
 {
     if(roundRewardUI == null)
     {

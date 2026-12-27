@@ -76,16 +76,9 @@ private void InstantiateTurnUI()
 }
 
 private void UpdateCurrentTile()
-{
-    if(currentTile != null)
-    {
-        tileGrid.ChangeObjectOnTileState(currentTile, false);       
-    }
-
-    currentTile = tileGrid.FindNearestTileToGameObject(gameObject);
-    tileGrid.ChangeObjectOnTileState(currentTile, true);  
-
-    currentTileDistanceToPlayer = tileGrid.GetTileDistanceBetweenObjects(currentTile, player);
+{      
+    currentTile = tileGrid.GetNearestTileToGameObject(gameObject); 
+    currentTileDistanceToPlayer = tileGrid.GetTileDistanceBetweenObjects(currentTile, player); 
 }
 
 private bool CheckForTargetInRange()
@@ -191,10 +184,13 @@ private void OnDestroy()
     RoundManager.UnregisterEnemy(gameObject);
     
     if(currentTile != null) tileGrid.ChangeObjectOnTileState(currentTile, false);
+}
 
+private void OnDisable()
+{
     QueueListData.OnProgramCompletion -= DecreaseTurnUI;
-    playerLogic.PlayerChangedPosition -= CheckToStartAttackBehaviors;
-    animator.OnAnimationComplete -= CheckOnAnimationComplete;
+    if (playerLogic != null) playerLogic.PlayerChangedPosition -= CheckToStartAttackBehaviors;
+    if (animator != null) animator.OnAnimationComplete -= CheckOnAnimationComplete;
 }
 
 }

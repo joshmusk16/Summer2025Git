@@ -13,6 +13,7 @@ public class TileGrid : MonoBehaviour
 
     public List<GameObject> tiles = new List<GameObject>();
     public Dictionary<GameObject, bool> objectOnTileStates = new(); //true = object on tile, false = object not on tile
+
     public GameObject[,] tileGrid;
     [SerializeField] private bool isEditable = false;
 
@@ -105,6 +106,11 @@ public class TileGrid : MonoBehaviour
 
     public void ChangeObjectOnTileState(GameObject tile, bool newState)
     {
+        if (tile == null)
+        {
+            Debug.LogWarning("ChangeObjectOnTileState received a null tile: " + tile.gameObject.name);
+        }
+
         if (objectOnTileStates.ContainsKey(tile))
         {
             objectOnTileStates[tile] = newState;
@@ -274,8 +280,10 @@ public class TileGrid : MonoBehaviour
         return;
     }
 
-    public GameObject FindNearestTileToGameObject(GameObject obj)
+    public GameObject GetNearestTileToGameObject(GameObject obj)
     {
+        GameObject nearestTileToObj;
+
         if (tiles.Count != 0)
         {
             Vector2 correction = new(tileWidth / 2f, -tileHeight / 2f);
@@ -286,9 +294,8 @@ public class TileGrid : MonoBehaviour
             {
                 nearestTileX = (int)temp.x;
                 nearestTileY = (int)temp.y;
-                nearestTile = tileGrid[(int)temp.x, (int)temp.y];
-                nearestTileScript = tileGrid[(int)temp.x, (int)temp.y].GetComponent<TilePrefab>();
-                return nearestTile;
+                nearestTileToObj = tileGrid[(int)temp.x, (int)temp.y];
+                return nearestTileToObj;
             }
         }
 
@@ -315,9 +322,11 @@ public class TileGrid : MonoBehaviour
     {
         foreach (GameObject tile in tiles)
         {
-            if (tile.GetComponent<TilePrefab>().objectOnTile)
+            GameObject occupant = tile.GetComponent<TilePrefab>().objectOnTile;
+            if (occupant != null)
             {
-                Destroy(tile.GetComponent<TilePrefab>().objectOnTile);
+                occupant.SetActive(false);
+                Destroy(occupant);
             }
             Destroy(tile);
         }
